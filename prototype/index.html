@@ -68,7 +68,8 @@ document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{
 document.querySelectorAll('.chat').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chat').forEach(x=>x.classList.remove('selected'));c.classList.add('selected')}));
 document.querySelector('.round').onclick=()=>notify('New chat preview');
 document.querySelector('.auth').addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
-let versionTaps=0,versionTimer=null;document.getElementById('appVersion').addEventListener('click',()=>{versionTaps++;clearTimeout(versionTimer);versionTimer=setTimeout(()=>versionTaps=0,1800);if(versionTaps>=5){versionTaps=0;notify('Demo only: bonus request needs the Speky account server.');}});\ndocument.querySelector('.brand').title='Speky home';
+let versionTaps=0,versionTimer=null;document.getElementById('appVersion').addEventListener('click',()=>{versionTaps++;clearTimeout(versionTimer);versionTimer=setTimeout(()=>versionTaps=0,1800);if(versionTaps>=5){versionTaps=0;notify('Demo only: bonus request needs the Speky account server.');}});
+document.querySelector('.brand').title='Speky home';
 document.querySelector('.brand').onclick=()=>showAuth('stepChoice');
 </script>
 </body></html>
