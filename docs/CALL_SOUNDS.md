@@ -19,3 +19,17 @@ The voice/video call buttons currently demonstrate the outgoing tone and stop it
 - Android WebView and desktop browsers require audio playback to be unlocked by a user gesture in some situations. The app should request/enable audio after the user interacts with SPEKY.
 - The production call service must invoke `incoming()` when an incoming call event arrives, `outgoing()` while waiting for the recipient, and stop the tone on answer, reject, cancel, timeout, or hang-up.
 - Add a user-facing sound toggle and respect system mute / notification settings before production release.
+
+
+## Original retro-style sound set
+
+The prototype now exposes five original WebAudio tones through `window.SpekyCallSounds`:
+
+- `incoming()` — repeating electronic incoming-call motif.
+- `outgoing()` — repeating ascending outgoing-call motif.
+- `answered()` — short connection confirmation.
+- `ended()` — descending call-ended cue.
+- `message()` — short two-note message notification.
+- `stop()` — stops active playback.
+
+These are newly synthesized SPEKY sounds, not copied Skype recordings. They are currently client-side demo sounds; the real call backend and notification system must invoke the matching methods on authenticated call/message events. Browser audio may require a prior user gesture.
