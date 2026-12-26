@@ -63,9 +63,44 @@ document.getElementById('goRegister').onclick=()=>showAuth('stepRegister');docum
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput');if(input.value.trim()){const row=document.createElement('div');row.className='msgrow mine';const wrap=document.createElement('div'),bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=input.value.trim();const time=document.createElement('div');time.className='msgtime';time.textContent='Now';wrap.append(bubble,time);row.append(wrap);document.querySelector('.messages').append(row);input.value='';row.scrollIntoView({behavior:'smooth',block:'end'})}});
 for(const id of ['stepRegister','stepLogin'])document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();notify('This is a visual prototype. Account creation is not connected yet.');});
 function notify(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
+// Original SPEKY call tones (not copied from Skype). The backend can call these methods on call events.
+const SpekyCallSounds=(()=>{
+ let ctx=null,timer=null,active=[];
+ function stop(){if(timer){clearTimeout(timer);timer=null}for(const o of active){try{o.stop()}catch{}}active=[]}
+ function note(freq,duration,when){
+  if(!ctx)return;
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,when);
+  gain.gain.linearRampToValueAtTime(.12,when+.025);gain.gain.setValueAtTime(.12,when+duration-.04);
+  gain.gain.linearRampToValueAtTime(0,when+duration);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(when);osc.stop(when+duration+.01);
+  active.push(osc);osc.onended=()=>{active=active.filter(x=>x!==osc)};
+ }
+ async function play(kind){
+  stop();
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=ctx||new AC();if(ctx.state==='suspended')await ctx.resume();
+  const patterns=kind==='incoming'?[[660,.18],[880,.22],[660,.18],[988,.28]]:[[440,.28],[554,.28],[659,.42]];
+  const loop=()=>{
+   if(!ctx)return;
+   let t=ctx.currentTime+.03;
+   for(const [hz,d] of patterns){note(hz,d,t);t+=d+.09}
+   timer=setTimeout(loop,kind==='incoming'?1900:2100);
+  };
+  loop();
+ }
+ return {incoming:()=>play('incoming'),outgoing:()=>play('outgoing'),stop,answered:stop,ended:stop};
+})();
+window.SpekyCallSounds=SpekyCallSounds;
 document.querySelector('.welcome')?.remove();
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.title==='Settings'){notify('Speky 0.1.0 · Checking for updates…');setTimeout(()=>notify('You are using the latest demo version.'),900)}else{notify(b.title+' section preview')}}));
 document.querySelectorAll('.chat').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chat').forEach(x=>x.classList.remove('selected'));c.classList.add('selected')}));
+document.querySelectorAll('.top-actions .iconbtn').forEach((b,i)=>b.addEventListener('click',()=>{
+ SpekyCallSounds.outgoing();
+ notify((i===0?'Voice':'Video')+' call demo: outgoing ringtone. Real calling needs the Speky call server.');
+ setTimeout(()=>SpekyCallSounds.stop(),20000);
+}));
+
 document.querySelector('.round').onclick=()=>notify('New chat preview');
 document.querySelector('.auth').addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
 let versionTaps=0,versionTimer=null;document.getElementById('appVersion').addEventListener('click',()=>{versionTaps++;clearTimeout(versionTimer);versionTimer=setTimeout(()=>versionTaps=0,1800);if(versionTaps>=5){versionTaps=0;notify('Demo only: bonus request needs the Speky account server.');}});
