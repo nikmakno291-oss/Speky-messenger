@@ -80,16 +80,30 @@ const SpekyCallSounds=(()=>{
   stop();
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   ctx=ctx||new AC();if(ctx.state==='suspended')await ctx.resume();
-  const patterns=kind==='incoming'?[[660,.18],[880,.22],[660,.18],[988,.28]]:[[440,.28],[554,.28],[659,.42]];
+  const patterns={
+   incoming:[[660,.16],[880,.2],[740,.16],[988,.3]],
+   outgoing:[[440,.24],[554,.24],[659,.38]],
+   answered:[[784,.12],[988,.2],[1175,.28]],
+   ended:[[659,.16],[494,.18],[392,.3]],
+   message:[[988,.09],[1318,.13]]
+  };
+  const seq=patterns[kind]||patterns.message;
   const loop=()=>{
    if(!ctx)return;
    let t=ctx.currentTime+.03;
-   for(const [hz,d] of patterns){note(hz,d,t);t+=d+.09}
-   timer=setTimeout(loop,kind==='incoming'?1900:2100);
+   for(const [hz,d] of seq){note(hz,d,t);t+=d+.075}
+   if(kind==='incoming'||kind==='outgoing')timer=setTimeout(loop,kind==='incoming'?1850:2050);
   };
   loop();
  }
- return {incoming:()=>play('incoming'),outgoing:()=>play('outgoing'),stop,answered:stop,ended:stop};
+ return {
+  incoming:()=>play('incoming'),
+  outgoing:()=>play('outgoing'),
+  answered:()=>play('answered'),
+  ended:()=>play('ended'),
+  message:()=>play('message'),
+  stop
+ };
 })();
 window.SpekyCallSounds=SpekyCallSounds;
 document.querySelector('.welcome')?.remove();
