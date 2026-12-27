@@ -12,9 +12,6 @@ struct Translation {
     page_titles: [&'static str; 4],
     page_descriptions: [&'static str; 4],
     server_status: &'static str,
-    lightweight: &'static str,
-    enabled: &'static str,
-    disabled: &'static str,
     footer: &'static str,
 }
 
@@ -33,9 +30,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "Настройте язык и производительность приложения.",
         ],
         server_status: "Сервер не подключён",
-        lightweight: "Облегчённый режим",
-        enabled: "Включён",
-        disabled: "Выключен",
         footer: "SPEKY · Нативный клиент",
     },
     Translation {
@@ -52,9 +46,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "Configure the language and application performance.",
         ],
         server_status: "Server not connected",
-        lightweight: "Lightweight mode",
-        enabled: "On",
-        disabled: "Off",
         footer: "SPEKY · Native client",
     },
     Translation {
@@ -71,9 +62,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "Sprache und Anwendungsleistung einstellen.",
         ],
         server_status: "Server nicht verbunden",
-        lightweight: "Leichtmodus",
-        enabled: "Ein",
-        disabled: "Aus",
         footer: "SPEKY · Nativer Client",
     },
     Translation {
@@ -90,9 +78,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "Configurez la langue et les performances de l’application.",
         ],
         server_status: "Serveur non connecté",
-        lightweight: "Mode léger",
-        enabled: "Activé",
-        disabled: "Désactivé",
         footer: "SPEKY · Client natif",
     },
     Translation {
@@ -109,9 +94,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "Configura el idioma y el rendimiento de la aplicación.",
         ],
         server_status: "Servidor sin conexión",
-        lightweight: "Modo ligero",
-        enabled: "Activado",
-        disabled: "Desactivado",
         footer: "SPEKY · Cliente nativo",
     },
     Translation {
@@ -128,9 +110,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "Configure o idioma e o desempenho do aplicativo.",
         ],
         server_status: "Servidor desconectado",
-        lightweight: "Modo leve",
-        enabled: "Ativado",
-        disabled: "Desativado",
         footer: "SPEKY · Cliente nativo",
     },
     Translation {
@@ -147,9 +126,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "Dil ve uygulama performansını ayarlayın.",
         ],
         server_status: "Sunucu bağlı değil",
-        lightweight: "Hafif mod",
-        enabled: "Açık",
-        disabled: "Kapalı",
         footer: "SPEKY · Yerel istemci",
     },
     Translation {
@@ -166,9 +142,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "设置应用语言和性能。",
         ],
         server_status: "服务器未连接",
-        lightweight: "轻量模式",
-        enabled: "开启",
-        disabled: "关闭",
         footer: "SPEKY · 原生客户端",
     },
     Translation {
@@ -185,9 +158,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "言語とアプリのパフォーマンスを設定します。",
         ],
         server_status: "サーバー未接続",
-        lightweight: "軽量モード",
-        enabled: "オン",
-        disabled: "オフ",
         footer: "SPEKY · ネイティブクライアント",
     },
     Translation {
@@ -204,9 +174,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "언어와 앱 성능을 설정합니다.",
         ],
         server_status: "서버 연결 안 됨",
-        lightweight: "라이트 모드",
-        enabled: "켜짐",
-        disabled: "꺼짐",
         footer: "SPEKY · 네이티브 클라이언트",
     },
     Translation {
@@ -223,9 +190,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "اضبط اللغة وأداء التطبيق.",
         ],
         server_status: "الخادم غير متصل",
-        lightweight: "الوضع الخفيف",
-        enabled: "مفعّل",
-        disabled: "معطّل",
         footer: "SPEKY · تطبيق أصلي",
     },
     Translation {
@@ -242,9 +206,6 @@ const TRANSLATIONS: [Translation; 12] = [
             "Configura la lingua e le prestazioni dell'applicazione.",
         ],
         server_status: "Server non connesso",
-        lightweight: "Modalità leggera",
-        enabled: "Attiva",
-        disabled: "Disattivata",
         footer: "SPEKY · Client nativo",
     },
 ];
@@ -253,7 +214,6 @@ fn apply_language(
     ui: &MainWindow,
     language_index: usize,
     active_page: i32,
-    lightweight_enabled: bool,
 ) {
     let t = &TRANSLATIONS[language_index % TRANSLATIONS.len()];
     let page = active_page.clamp(0, 3) as usize;
@@ -268,10 +228,6 @@ fn apply_language(
     ui.set_page_description(t.page_descriptions[page].into());
     ui.set_server_status(t.server_status.into());
     ui.set_language_name(t.language_name.into());
-    ui.set_lightweight_label(t.lightweight.into());
-    ui.set_lightweight_state(
-        if lightweight_enabled { t.enabled } else { t.disabled }.into(),
-    );
     ui.set_footer_text(t.footer.into());
 }
 
@@ -280,7 +236,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
     let language_index = Rc::new(Cell::new(0usize));
     let weak = ui.as_weak();
 
-    apply_language(&ui, 0, 0, false);
+    apply_language(&ui, 0, 0);
 
     {
         let weak = weak.clone();
@@ -288,9 +244,8 @@ pub fn run() -> Result<(), slint::PlatformError> {
         ui.on_navigate(move |page| {
             if let Some(ui) = weak.upgrade() {
                 let index = language_index.get();
-                let lightweight = ui.get_lightweight_enabled();
                 ui.set_active_page(page.clamp(0, 3));
-                apply_language(&ui, index, page, lightweight);
+                apply_language(&ui, index, page);
             }
         });
     }
@@ -306,24 +261,6 @@ pub fn run() -> Result<(), slint::PlatformError> {
                     &ui,
                     next,
                     ui.get_active_page(),
-                    ui.get_lightweight_enabled(),
-                );
-            }
-        });
-    }
-
-    {
-        let weak = weak.clone();
-        let language_index = language_index.clone();
-        ui.on_toggle_lightweight(move || {
-            if let Some(ui) = weak.upgrade() {
-                let enabled = !ui.get_lightweight_enabled();
-                ui.set_lightweight_enabled(enabled);
-                apply_language(
-                    &ui,
-                    language_index.get(),
-                    ui.get_active_page(),
-                    enabled,
                 );
             }
         });
