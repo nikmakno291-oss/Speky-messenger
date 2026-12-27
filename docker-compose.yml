@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: speky
+      POSTGRES_USER: speky
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-speky_dev_password}
+    volumes:
+      - speky_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U speky -d speky"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://speky:${POSTGRES_PASSWORD:-speky_dev_password}@db:5432/speky
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      TOKEN_MINUTES: ${TOKEN_MINUTES:-10080}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  speky_pgdata:
