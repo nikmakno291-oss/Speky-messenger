@@ -18,15 +18,11 @@ export component MainWindow inherits Window {
     in-out property <string> page_description: "Connect the server to start using SPEKY.";
     in-out property <string> server_status: "Server not connected";
     in-out property <string> language_name: "English";
-    in-out property <string> lightweight_label: "Lightweight mode";
-    in-out property <string> lightweight_state: "Off";
     in-out property <string> footer_text: "SPEKY · Native client";
     in-out property <int> active_page: 0;
-    in-out property <bool> lightweight_enabled: false;
 
     callback navigate(int);
     callback next_language();
-    callback toggle_lightweight();
 
     VerticalLayout {
         padding: 20px;
@@ -113,26 +109,6 @@ export component MainWindow inherits Window {
                         color: #a9b8d2;
                         font-size: 15px;
                         wrap: word-wrap;
-                    }
-
-                    if root.active_page == 3 : VerticalLayout {
-                        spacing: 10px;
-                        Rectangle { background: #1b2944; height: 1px; }
-                        Text {
-                            text: root.lightweight_label + ": " + root.lightweight_state;
-                            color: #f5f8ff;
-                            font-size: 16px;
-                        }
-                        Button {
-                            text: root.lightweight_label;
-                            clicked => { root.toggle_lightweight(); }
-                        }
-                        Text {
-                            text: "Language changes immediately. More translations can be added without changing the app architecture.";
-                            color: #8296b9;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
                     }
 
                     Rectangle { background: transparent; height: 1px; }
