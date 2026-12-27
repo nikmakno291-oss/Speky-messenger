@@ -1,6 +1,6 @@
 import asyncio
 from collections import defaultdict
-from fastapi import FastAPI, Depends, HTTPException, WebSocket, WebSocketDisconnect, Query
+from fastapi import FastAPI, Depends, HTTPException, WebSocket, WebSocketDisconnect, Query, Header
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
@@ -59,11 +59,11 @@ def login(data: LoginIn, db: Session = Depends(get_db)):
     return {"access_token": create_token(user.id), "user": user}
 
 @app.get("/users/me", response_model=UserOut)
-def me(authorization: str | None = None, db: Session = Depends(get_db)):
+def me(authorization: str | None = Header(default=None), db: Session = Depends(get_db)):
     return bearer_user(authorization, db)
 
 @app.get("/users", response_model=list[UserOut])
-def search_users(q: str = Query(min_length=2, max_length=80), authorization: str | None = None, db: Session = Depends(get_db)):
+def search_users(q: str = Query(min_length=2, max_length=80), authorization: str | None = Header(default=None), db: Session = Depends(get_db)):
     user = bearer_user(authorization, db)
     return db.query(User).filter(User.id != user.id, or_(User.email.ilike(f"%{q}%"), User.display_name.ilike(f"%{q}%"))).limit(20).all()
 
@@ -74,7 +74,7 @@ def is_member(conversation: Conversation, user_id: int) -> bool:
     return user_id in (conversation.user1_id, conversation.user2_id)
 
 @app.post("/conversations", status_code=201)
-def create_conversation(data: ConversationIn, authorization: str | None = None, db: Session = Depends(get_db)):
+def create_conversation(data: ConversationIn, authorization: str | None = Header(default=None), db: Session = Depends(get_db)):
     me_user = bearer_user(authorization, db)
     other = db.get(User, data.user_id)
     if not other or other.id == me_user.id:
@@ -94,7 +94,7 @@ def create_conversation(data: ConversationIn, authorization: str | None = None, 
     return {"id": conversation.id, "user_id": other.id, "display_name": other.display_name}
 
 @app.get("/conversations")
-def list_conversations(authorization: str | None = None, db: Session = Depends(get_db)):
+def list_conversations(authorization: str | None = Header(default=None), db: Session = Depends(get_db)):
     user = bearer_user(authorization, db)
     rows = db.query(Conversation).filter(or_(Conversation.user1_id == user.id, Conversation.user2_id == user.id)).order_by(Conversation.created_at.desc()).all()
     result = []
@@ -106,7 +106,7 @@ def list_conversations(authorization: str | None = None, db: Session = Depends(g
     return result
 
 @app.get("/conversations/{conversation_id}/messages")
-def get_messages(conversation_id: int, before_id: int | None = None, limit: int = Query(default=50, ge=1, le=100), authorization: str | None = None, db: Session = Depends(get_db)):
+def get_messages(conversation_id: int, before_id: int | None = None, limit: int = Query(default=50, ge=1, le=100), authorization: str | None = Header(default=None), db: Session = Depends(get_db)):
     user = bearer_user(authorization, db)
     conversation = db.get(Conversation, conversation_id)
     if not conversation or not is_member(conversation, user.id):
@@ -119,7 +119,7 @@ def get_messages(conversation_id: int, before_id: int | None = None, limit: int 
     return [{"id": m.id, "conversation_id": m.conversation_id, "sender_id": m.sender_id, "body": m.body, "created_at": m.created_at.isoformat()} for m in rows]
 
 @app.post("/conversations/{conversation_id}/messages", status_code=201)
-def send_message(conversation_id: int, data: MessageIn, authorization: str | None = None, db: Session = Depends(get_db)):
+def send_message(conversation_id: int, data: MessageIn, authorization: str | None = Header(default=None), db: Session = Depends(get_db)):
     user = bearer_user(authorization, db)
     conversation = db.get(Conversation, conversation_id)
     if not conversation or not is_member(conversation, user.id):
