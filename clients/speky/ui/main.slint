@@ -1,0 +1,148 @@
+import { Button } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "SPEKY";
+    width: 1040px;
+    height: 720px;
+    min-width: 360px;
+    min-height: 560px;
+    background: #0b1020;
+
+    in-out property <string> app_name: "SPEKY";
+    in-out property <string> tagline: "Private messaging";
+    in-out property <string> chats_label: "Chats";
+    in-out property <string> contacts_label: "Contacts";
+    in-out property <string> calls_label: "Calls";
+    in-out property <string> settings_label: "Settings";
+    in-out property <string> page_title: "Chats";
+    in-out property <string> page_description: "Connect the server to start using SPEKY.";
+    in-out property <string> server_status: "Server not connected";
+    in-out property <string> language_name: "English";
+    in-out property <string> lightweight_label: "Lightweight mode";
+    in-out property <string> lightweight_state: "Off";
+    in-out property <string> footer_text: "SPEKY · Native client";
+    in-out property <int> active_page: 0;
+    in-out property <bool> lightweight_enabled: false;
+
+    callback navigate(int);
+    callback next_language();
+    callback toggle_lightweight();
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: 16px;
+
+        Rectangle {
+            background: #111a30;
+            border-radius: 14px;
+            padding: 14px;
+            HorizontalLayout {
+                alignment: space-between;
+                spacing: 12px;
+                VerticalLayout {
+                    spacing: 2px;
+                    Text {
+                        text: root.app_name;
+                        color: #f5f8ff;
+                        font-size: 27px;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: root.tagline;
+                        color: #91a4c5;
+                        font-size: 12px;
+                    }
+                }
+                Button {
+                    text: root.language_name;
+                    clicked => { root.next_language(); }
+                }
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 16px;
+
+            Rectangle {
+                width: 210px;
+                background: #111a30;
+                border-radius: 14px;
+                padding: 12px;
+                VerticalLayout {
+                    spacing: 10px;
+                    Button {
+                        text: root.chats_label;
+                        clicked => { root.navigate(0); }
+                    }
+                    Button {
+                        text: root.contacts_label;
+                        clicked => { root.navigate(1); }
+                    }
+                    Button {
+                        text: root.calls_label;
+                        clicked => { root.navigate(2); }
+                    }
+                    Button {
+                        text: root.settings_label;
+                        clicked => { root.navigate(3); }
+                    }
+                    Rectangle { background: transparent; height: 1px; }
+                    Text {
+                        text: root.server_status;
+                        color: #e6b86b;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            Rectangle {
+                background: #111a30;
+                border-radius: 14px;
+                padding: 24px;
+                VerticalLayout {
+                    spacing: 14px;
+                    Text {
+                        text: root.page_title;
+                        color: #f5f8ff;
+                        font-size: 25px;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: root.page_description;
+                        color: #a9b8d2;
+                        font-size: 15px;
+                        wrap: word-wrap;
+                    }
+
+                    if root.active_page == 3 : VerticalLayout {
+                        spacing: 10px;
+                        Rectangle { background: #1b2944; height: 1px; }
+                        Text {
+                            text: root.lightweight_label + ": " + root.lightweight_state;
+                            color: #f5f8ff;
+                            font-size: 16px;
+                        }
+                        Button {
+                            text: root.lightweight_label;
+                            clicked => { root.toggle_lightweight(); }
+                        }
+                        Text {
+                            text: "Language changes immediately. More translations can be added without changing the app architecture.";
+                            color: #8296b9;
+                            font-size: 12px;
+                            wrap: word-wrap;
+                        }
+                    }
+
+                    Rectangle { background: transparent; height: 1px; }
+                    Text {
+                        text: root.footer_text;
+                        color: #7184a7;
+                        font-size: 11px;
+                    }
+                }
+            }
+        }
+    }
+}
