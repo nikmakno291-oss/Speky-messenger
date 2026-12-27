@@ -6,6 +6,34 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#111a2d;--panel2:#17233a;--line:#263550;--text:#eef4ff;--muted:#91a2bd;--blue:#3985ff;--cyan:#62c7ff;--green:#4dd6a2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#152b50 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 Inter,Segoe UI,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:76px 310px 1fr}.rail{background:#0b1324;border-right:1px solid var(--line);display:flex;align-items:center;flex-direction:column;padding:22px 12px;gap:14px}.brand{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#55b7ff,#2865e9);display:grid;place-items:center;font-size:21px;font-weight:800;box-shadow:0 8px 28px #2677ff55;margin-bottom:24px}.navbtn{width:46px;height:46px;border:0;border-radius:14px;background:transparent;color:#9eb0ca;display:grid;place-items:center;transition:.22s}.navbtn:hover,.navbtn.active{background:#1b3153;color:#fff;transform:translateY(-2px)}.navbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.rail-bottom{margin-top:auto}.sidebar{background:rgba(15,24,42,.94);border-right:1px solid var(--line);padding:24px 18px;min-width:0}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.side-head h1{font-size:23px;margin:0;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px}.round{width:36px;height:36px;border:1px solid var(--line);background:#17243a;border-radius:12px;display:grid;place-items:center}.search{width:100%;background:#0c1629;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);outline:none;margin-bottom:20px}.search:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3985ff22}.section-label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#7185a5;margin:17px 8px 9px}.chat{display:flex;align-items:center;gap:12px;padding:11px 9px;border-radius:13px;transition:.2s;cursor:pointer}.chat:hover,.chat.selected{background:#1b2b45}.avatar{width:43px;height:43px;flex:none;border-radius:15px;background:linear-gradient(145deg,#507fb7,#283c67);display:grid;place-items:center;font-weight:700}.avatar.a2{background:linear-gradient(145deg,#ba8a65,#65465a)}.avatar.a3{background:linear-gradient(145deg,#4dba9c,#235b6b)}.avatar.a4{background:linear-gradient(145deg,#8b7cce,#46477e)}.chat-meta{min-width:0;flex:1}.chat-name{font-weight:650}.chat-preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.time{font-size:10px;color:#8092ad;align-self:flex-start}.main{min-width:0;display:flex;flex-direction:column;position:relative}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:13px;background:#0d1628aa}.topbar .avatar{width:39px;height:39px}.online{width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;margin-left:5px}.top-actions{margin-left:auto;display:flex;gap:9px}.iconbtn{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;background:#14213a;color:#c5d4eb;display:grid;place-items:center;transition:.2s}.iconbtn:hover{border-color:#4b91ff;background:#1a3153;transform:translateY(-2px)}.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.messages{flex:1;padding:30px clamp(18px,5vw,70px);overflow:auto}.day{text-align:center;color:#7185a5;font-size:11px;margin:5px 0 27px}.msgrow{display:flex;gap:10px;margin:17px 0;align-items:flex-end}.msgrow.mine{justify-content:flex-end}.bubble{max-width:min(570px,78%);padding:13px 16px;border:1px solid #293b59;background:#17243a;border-radius:17px 17px 17px 5px;color:#e3edfc}.mine .bubble{background:linear-gradient(135deg,#2867d5,#347fe8);border-color:#4389ee;border-radius:17px 17px 5px 17px}.msgtime{font-size:10px;color:#8da0bd;margin-top:5px}.mine .msgtime{text-align:right}.composer{padding:18px 28px 24px;border-top:1px solid var(--line);display:flex;gap:10px}.composer input{flex:1;min-width:0;background:#111e33;border:1px solid var(--line);border-radius:14px;padding:14px;color:white;outline:none}.send{border:0;border-radius:13px;padding:0 22px;background:linear-gradient(135deg,#398aff,#2862d8);font-weight:650;box-shadow:0 7px 22px #2879ff33}.send:hover,.primary:hover{filter:brightness(1.12);transform:translateY(-2px)}.welcome{margin:auto;text-align:center;max-width:470px;padding:30px}.welcome-mark{width:76px;height:76px;margin:0 auto 23px;border-radius:25px;background:linear-gradient(145deg,#55b7ff,#2865e9);display:grid;place-items:center;font-size:31px;font-weight:800;box-shadow:0 12px 40px #2677ff44}.welcome h2{font-size:30px;margin:0 0 9px}.welcome p{color:var(--muted);margin:0 0 24px}.primary{border:0;border-radius:13px;background:linear-gradient(135deg,#398aff,#2862d8);padding:13px 22px;font-weight:700;transition:.2s}.overlay{position:fixed;inset:0;background:#050914bb;backdrop-filter:blur(10px);display:grid;place-items:center;padding:18px;z-index:5;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.overlay.show{opacity:1;visibility:visible}.auth{width:min(440px,100%);background:linear-gradient(155deg,#172742,#101a2d 68%);border:1px solid #304463;border-radius:25px;padding:30px;box-shadow:0 30px 100px #0009;transform:translateY(28px) scale(.96);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}.overlay.show .auth{transform:translateY(0) scale(1);opacity:1}.auth-head{text-align:center;margin-bottom:24px}.auth-logo{width:54px;height:54px;border-radius:18px;margin:0 auto 15px;display:grid;place-items:center;background:linear-gradient(145deg,#55b7ff,#2865e9);font-size:23px;font-weight:800}.auth h2{margin:0 0 6px;font-size:25px}.auth p{margin:0;color:var(--muted);font-size:13px}.field{margin:14px 0}.field label{display:block;color:#b8c8df;font-size:12px;margin:0 0 7px}.field input{width:100%;border:1px solid #30415e;background:#0c172a;color:#fff;border-radius:12px;padding:13px 14px;outline:none}.auth .primary{width:100%;margin-top:10px}.auth-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:19px}.textbtn{border:0;background:none;color:#75b5ff;font-weight:650;padding:4px}.auth-close{position:absolute;right:calc(50% - min(220px,50vw) + 15px);top:calc(50% - 285px);border:0;background:transparent;color:#91a2bd;font-size:22px}.auth-step{display:none;animation:stepIn .35s ease}.auth-step.active{display:block}.version-tag{margin-top:auto;color:#7185a5;font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 0;cursor:pointer;user-select:none}.qr-panel{border:1px dashed #476184;background:#0c172a;border-radius:14px;padding:22px;text-align:center;color:#b8c8df;margin:16px 0}.qr-mark{width:116px;height:116px;margin:0 auto 14px;border:8px solid #fff;background:repeating-conic-gradient(#101a2d 0 25%,#fff 0 50%) 0/18px 18px;position:relative}.qr-mark:after{content:'DEMO';position:absolute;inset:35px 0;background:#fff;color:#101a2d;font-weight:800;display:grid;place-items:center;font-size:14px}@keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#1b2e49;border:1px solid #3c5a80;border-radius:12px;padding:12px 18px;opacity:0;transition:.25s;pointer-events:none;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:850px){.app{grid-template-columns:62px 260px 1fr}.sidebar{padding:20px 12px}.topbar{padding:0 16px}.composer{padding:14px}}@media(max-width:650px){.app{grid-template-columns:58px 1fr}.sidebar{display:none}.main{min-height:100vh}.messages{padding:22px 16px}.topbar{height:66px}.top-actions .optional{display:none}.composer{padding:12px}.bubble{max-width:88%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* SPEKY local test build: responsive layout and truthful empty states */
+@media(max-width:760px){
+ .app{grid-template-columns:56px minmax(0,1fr);grid-template-rows:1fr;min-height:100dvh}
+ .rail{grid-column:1;grid-row:1;padding:12px 5px;gap:9px}
+ .brand{width:38px;height:38px;margin-bottom:10px}
+ .navbtn{width:42px;height:42px}
+ .version-tag{display:none}
+ .sidebar{grid-column:2;grid-row:1;padding:18px 12px;border-right:0}
+ .main{display:none;grid-column:2;grid-row:1;min-width:0}
+ .app.chat-open .sidebar{display:none}
+ .app.chat-open .main{display:flex;flex-direction:column}
+ .topbar{padding:12px;gap:9px}
+ .messages{flex:1;overflow:auto;padding:14px}
+ .composer{padding:10px}
+ .composer input{min-width:0}
+ .side-head h1{font-size:21px}
+}
+.empty-state{min-height:45vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:24px;gap:10px}
+.empty-state strong{color:var(--text);font-size:18px}
+.empty-icon{width:58px;height:58px;border:1px solid var(--line);background:var(--panel2);border-radius:19px;display:grid;place-items:center;font-size:25px}
+.chat{cursor:pointer}
+.chat.active-local{outline:1px solid #3985ff66;background:#172b46}
+.contact-actions{display:flex;gap:8px;align-items:center}
+.local-note{font-size:11px;color:var(--muted);padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.backbtn{display:none}
+@media(max-width:760px){.backbtn{display:inline-flex}.topbar .avatar{flex:none}}
+
 </style>
 </head>
 <body>
@@ -121,4 +149,83 @@ let versionTaps=0,versionTimer=null;document.getElementById('appVersion').addEve
 document.querySelector('.brand').title='Speky home';
 document.querySelector('.brand').onclick=()=>showAuth('stepChoice');
 </script>
+
+<script>
+/* SPEKY offline test mode. No seeded contacts, demo accounts or remote server. */
+(()=>{
+ const root=document.querySelector('.app');
+ const side=document.querySelector('.sidebar');
+ const list=side.querySelectorAll('.chat');
+ list.forEach(x=>x.remove());
+ const labels=[...side.querySelectorAll('.section-label')];
+ labels.forEach((x,i)=>{if(i>0)x.remove();else x.textContent='Contacts'});
+ const head=side.querySelector('.side-head');
+ head.querySelector('h1').textContent='SPEKY';
+ head.querySelector('.sub').textContent='Offline test mode';
+ const add=head.querySelector('.round');
+ add.title='Add contact'; add.setAttribute('aria-label','Add contact');
+ const search=side.querySelector('.search'); search.placeholder='Search contacts';
+ const main=document.querySelector('.main');
+ const top=main.querySelector('.topbar');
+ const messages=main.querySelector('.messages');
+ const oldForm=document.getElementById('chatForm');
+ const form=oldForm.cloneNode(true); oldForm.replaceWith(form);
+ const input=form.querySelector('#chatInput');
+ input.placeholder='Write a message...';
+ const storeKey='speky.local.test.v1';
+ let data={contacts:[],selected:null,messages:{}};
+ try{const saved=JSON.parse(localStorage.getItem(storeKey)||'null');if(saved&&Array.isArray(saved.contacts))data=saved;}catch{}
+ const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(data));}catch{}};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const empty=(title,sub)=>'<div class="empty-state"><div class="empty-icon">S</div><strong>'+esc(title)+'</strong><span>'+esc(sub)+'</span></div>';
+ function showInbox(){root.classList.remove('chat-open');top.innerHTML='<div><strong>SPEKY</strong><div class="sub">Offline test mode · no server</div></div>';messages.innerHTML=empty('No contacts yet','Add a contact to start a local test chat.');form.style.display='none';}
+ function renderList(){
+  side.querySelectorAll('.chat').forEach(x=>x.remove());
+  const filtered=data.contacts.filter(c=>c.name.toLowerCase().includes(search.value.toLowerCase()));
+  filtered.forEach(c=>{
+   const el=document.createElement('button');el.type='button';el.className='chat'+(data.selected===c.id?' active-local':'');
+   el.style='width:100%;text-align:left;border:0;color:inherit;display:flex;align-items:center;gap:10px;padding:11px;background:'+(data.selected===c.id?'#172b46':'transparent');
+   const last=(data.messages[c.id]||[]).slice(-1)[0];
+   el.innerHTML='<span class="avatar">'+esc(c.name.trim().charAt(0).toUpperCase())+'</span><span class="chat-meta"><span class="chat-name">'+esc(c.name)+'</span><span class="chat-preview">'+esc(last?last.text:'No messages yet')+'</span></span>';
+   el.addEventListener('click',()=>openChat(c.id));side.appendChild(el);
+  });
+  if(!filtered.length){const p=document.createElement('div');p.className='sub';p.style='padding:18px 8px';p.textContent=data.contacts.length?'No matching contacts.':'Your contact list is empty.';side.appendChild(p);}
+ }
+ function openChat(id){
+  const c=data.contacts.find(x=>x.id===id);if(!c)return;
+  data.selected=id;save();root.classList.add('chat-open');form.style.display='flex';
+  top.innerHTML='<button class="round backbtn" type="button" aria-label="Back">‹</button><div class="avatar">'+esc(c.name.charAt(0).toUpperCase())+'</div><div><strong>'+esc(c.name)+'</strong><div class="sub">Local test contact · this device only</div></div>';
+  top.querySelector('.backbtn')?.addEventListener('click',showInbox);
+  renderMessages();renderList();
+ }
+ function renderMessages(){
+  const items=data.messages[data.selected]||[];
+  messages.innerHTML=items.length?'<div class="day">LOCAL TEST CHAT</div>'+items.map(m=>'<div class="msgrow mine"><div><div class="bubble">'+esc(m.text)+'</div><div class="msgtime">'+new Date(m.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · Saved on this device</div></div></div>').join(''):empty('No messages yet','Send a message to test the chat interface.');
+ }
+ add.onclick=()=>{
+  const name=prompt('Enter the contact name:');if(!name||!name.trim())return;
+  const clean=name.trim().slice(0,40);
+  if(data.contacts.some(c=>c.name.toLowerCase()===clean.toLowerCase())){alert('This contact already exists.');return;}
+  const id='c_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
+  data.contacts.push({id,name:clean});data.messages[id]=[];data.selected=id;save();renderList();openChat(id);
+ };
+ search.addEventListener('input',renderList);
+ form.addEventListener('submit',e=>{
+  e.preventDefault();const text=input.value.trim();if(!text||!data.selected)return;
+  (data.messages[data.selected]||(data.messages[data.selected]=[])).push({text,time:Date.now()});
+  input.value='';save();renderMessages();renderList();messages.scrollTop=messages.scrollHeight;
+ });
+ document.querySelectorAll('.navbtn').forEach((b,i)=>{
+  b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+   if(b.title==='Contacts'||i===2){showInbox();notify('Contacts');}
+   else if(b.title==='Settings'||i===4){notify('Offline test mode · data is stored only on this device.');}
+   else if(b.title==='Chats'||i===0){showInbox();}
+   else notify(b.title+' is not connected in this offline test build.');
+  };
+ });
+ const chatNav=[...document.querySelectorAll('.navbtn')].find(b=>b.title==='Chats');if(chatNav)chatNav.classList.add('active');
+ showInbox();renderList();
+})();
+</script>
+
 </body></html>
