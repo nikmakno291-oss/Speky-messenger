@@ -1,16 +1,43 @@
-# Speky-messenger
+# SPEKY Messenger
 
-Speky messenger UI concept and product specifications.
+SPEKY is an open-source messenger project. The repository is public and the source code is available to read, fork, and build.
 
-## Prototype
+## Source code
 
-Open [prototype/index.html](prototype/index.html) in a browser to explore the static UI demo.
+- **Native client (Rust + Slint):** [clients/speky](clients/speky)
+  - Windows 10/11 desktop target
+  - Android native target
+- **Backend API (FastAPI + SQLAlchemy):** [backend](backend)
+  - Account registration and login
+  - User search
+  - Direct conversations and message history
+  - WebSocket message notifications
+- **Android legacy prototype:** [android](android) — WebView-based prototype; not the production client.
+- **Old visual demo:** [prototype/index.html](prototype/index.html) — archived concept only. It is not the messenger and must not be used as proof of working accounts or network messaging.
 
-## Documentation
+## Current development status
 
-- [Profile subscription and partner badge details](docs/PROFILE_STATUS_DETAILS.md)
+This repository is under active development. The backend contains initial real API endpoints for accounts and direct messages, but the native Rust client is still an early shell and is not yet connected to those endpoints. Group chats, calls, QR sign-in, end-to-end encryption, production deployment, and release-ready installers/APKs are not complete.
+
+Do not treat the HTML demo or the current native shell as a finished messenger. Build artifacts are published only after the corresponding CI jobs pass.
+
+## Build the native Windows client
+
+Install the stable Rust toolchain, then run:
+
+```powershell
+cd clients/speky
+cargo build --release
+```
+
+The executable is produced at `clients/speky/target/release/speky-pc.exe` when the build succeeds.
+
+## Backend development
+
+See [backend/requirements.txt](backend/requirements.txt), [docker-compose.yml](docker-compose.yml), and [.env.example](.env.example). Copy `.env.example` to `.env`, replace the example secrets, and never commit `.env`.
+
+## Project specifications
+
 - [Optional PC server, sign-in, stars and in-app updates](docs/PC_SERVER_AUTH_STARS_UPDATES.md)
-
-## Important
-
-The prototype is not a production messenger. Real accounts, QR pairing, PC server operation, verified star rewards, and secure application updates require backend services and native clients. See the PC server specification for the security and implementation requirements.
+- [Profile subscription and partner badge details](docs/PROFILE_STATUS_DETAILS.md)
+- [Original SPEKY call tones](docs/CALL_SOUNDS.md)
