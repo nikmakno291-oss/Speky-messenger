@@ -25,11 +25,18 @@ slint-build = "1.19.0"
 
 [package.metadata.android]
 package = "app.speky.messenger"
+apk_name = "SPEKY"
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 35
+
+[package.metadata.android.application]
 label = "SPEKY"
-min_sdk_version = 23
 
 [[package.metadata.android.application.activity]]
 name = "android.app.NativeActivity"
+exported = true
 
 [[package.metadata.android.application.activity.meta_data]]
 name = "android.app.lib_name"
