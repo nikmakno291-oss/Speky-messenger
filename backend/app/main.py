@@ -1,7 +1,7 @@
 import asyncio
 from collections import defaultdict
 from pathlib import Path
-from fastapi import FastAPI, Depends, HTTPException, WebSocket, WebSocketDisconnect, Query, Header
+from fastapi import FastAPI, Depends, HTTPException, WebSocket, WebSocketDisconnect, Query, Header, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
@@ -140,7 +140,13 @@ def get_messages(conversation_id: int, before_id: int | None = None, limit: int 
 
 
 @app.post("/conversations/{conversation_id}/messages", status_code=201)
-def send_message(conversation_id: int, data: MessageIn, authorization: str | None = Header(default=None), db: Session = Depends(get_db)):
+def send_message(
+    conversation_id: int,
+    data: MessageIn,
+    background_tasks: BackgroundTasks,
+    authorization: str | None = Header(default=None),
+    db: Session = Depends(get_db),
+):
     user = bearer_user(authorization, db)
     conversation = db.get(Conversation, conversation_id)
     if not conversation or not is_member(conversation, user.id):
@@ -152,11 +158,8 @@ def send_message(conversation_id: int, data: MessageIn, authorization: str | Non
     db.commit()
     db.refresh(message)
     payload = {"id": message.id, "conversation_id": conversation_id, "sender_id": user.id, "body": message.body, "created_at": message.created_at.isoformat()}
-    try:
-        loop = asyncio.get_running_loop()
-        loop.create_task(manager.broadcast(conversation_id, payload))
-    except RuntimeError:
-        pass
+    # FastAPI dispatches this async task on its event loop after the response.
+    background_tasks.add_task(manager.broadcast, conversation_id, payload)
     return payload
 
 
@@ -209,7 +212,6 @@ async def websocket_chat(websocket: WebSocket, conversation_id: int, token: str 
     await manager.connect(conversation_id, websocket)
     try:
         while True:
-            # Clients send no message payloads over WS; REST is the durable write path.
             await websocket.receive_text()
     except WebSocketDisconnect:
         manager.disconnect(conversation_id, websocket)
