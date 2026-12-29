@@ -10,7 +10,7 @@ WorkingDirectory=/opt/speky/backend
 EnvironmentFile=/etc/speky/speky.env
 StateDirectory=speky
 StateDirectoryMode=0700
-ExecStart=/opt/speky/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --timeout-keep-alive 5 --limit-concurrency 16
+ExecStart=/opt/speky/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --timeout-keep-alive 5 --limit-concurrency 8
 Restart=on-failure
 RestartSec=10
 
