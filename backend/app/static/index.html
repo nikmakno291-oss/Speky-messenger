@@ -130,8 +130,9 @@
     setConnection(false, "Не подключено");
   };
   const setConnection = (online, text) => {
-    $("connection").innerHTML = '<i class="dot' + (online ? ' online' : '') + '"></i>';
-    $("connection").append(document.createTextNode(text));
+    const indicator = document.createElement("i");
+    indicator.className = "dot" + (online ? " online" : "");
+    $("connection").replaceChildren(indicator, document.createTextNode(text));
   };
   const renderConversations = () => {
     const list = $("chatList");
