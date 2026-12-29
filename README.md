@@ -36,8 +36,11 @@ The executable is produced at `clients/speky/target/release/speky-pc.exe` when t
 
 See [backend/requirements.txt](backend/requirements.txt), [docker-compose.yml](docker-compose.yml), and [.env.example](.env.example). Copy `.env.example` to `.env`, replace the example secrets, and never commit `.env`.
 
+The local Compose stack has conservative CPU and memory caps for development. See [the low-resource server profile](docs/LOW_RESOURCE_SERVER.md). The central production backend is intended to run on hosted infrastructure, not on a user's everyday PC.
+
 ## Project specifications
 
 - [Optional PC server, sign-in, stars and in-app updates](docs/PC_SERVER_AUTH_STARS_UPDATES.md)
+- [Low-resource server profile](docs/LOW_RESOURCE_SERVER.md)
 - [Profile subscription and partner badge details](docs/PROFILE_STATUS_DETAILS.md)
 - [Original SPEKY call tones](docs/CALL_SOUNDS.md)
