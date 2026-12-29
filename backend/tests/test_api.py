@@ -44,3 +44,10 @@ def test_duplicate_email_and_bad_login():
     account("same@example.com","First")
     assert client.post("/auth/register",json={"email":"same@example.com","display_name":"Other","password":"long-test-password"}).status_code==409
     assert client.post("/auth/login",json={"email":"same@example.com","password":"wrong-password"}).status_code==401
+
+
+def test_personal_web_client_is_served():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "SPEKY" in response.text
+    assert "Войти в SPEKY" in response.text
