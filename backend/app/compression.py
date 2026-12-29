@@ -1,6 +1,7 @@
 import os
 
 import zstandard
+from sqlalchemy.types import LargeBinary, TypeDecorator
 
 RAW_MAGIC = b"SPKR1"
 ZSTD_MAGIC = b"SPKZ1"
@@ -39,7 +40,6 @@ def unpack_text(value: bytes | bytearray | memoryview | str | None) -> str | Non
     if value is None:
         return None
     if isinstance(value, str):
-        # Allows a rolling upgrade from old SQLite TEXT columns.
         return value
 
     raw = bytes(value)
@@ -52,5 +52,19 @@ def unpack_text(value: bytes | bytearray | memoryview | str | None) -> str | Non
         )
         return expanded.decode("utf-8")
 
-    # Compatibility path for rows created before the compression migration.
     return raw.decode("utf-8")
+
+
+class CompressedText(TypeDecorator):
+    """SQLAlchemy string type transparently stored as compact binary data."""
+
+    impl = LargeBinary
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return None
+        return pack_text(value)
+
+    def process_result_value(self, value, dialect):
+        return unpack_text(value)
