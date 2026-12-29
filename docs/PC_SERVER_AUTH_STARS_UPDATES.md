@@ -6,10 +6,11 @@ This document records the agreed product behavior and the security boundary betw
 
 - Speky works as a messenger without a user running a PC server.
 - A user may opt in to provide a PC server node; it is never required to sign in or use ordinary messaging.
-- The node runs on Windows independently of the main Speky client. Closing Speky does not stop the node.
-- The owner explicitly enables auto-start. The owner can pause or fully stop the node at any time.
+- The first low-resource host target is Linux/Ubuntu, running as a restricted systemd service independently of the Speky client.
+- The owner explicitly starts the service. Auto-start on boot is opt-in. The owner can pause or fully stop the node at any time.
 - The UI must show current activity and configurable CPU, memory, and network limits. No hidden workloads.
-- If the PC is off or offline, that node is unavailable; ordinary Speky use should continue where the service is available.
+- The low-resource Linux API profile uses one process, SQLite for small personal tests, and operating-system CPU/memory limits. This is not a high-availability production deployment.
+- If the laptop is off, asleep, or offline, that node is unavailable; ordinary Speky use should continue where the central service is available.
 
 ## 2. Sign-in on the PC node
 
@@ -46,8 +47,7 @@ These are alternatives, not consecutive steps. QR approval must be explicit and 
 
 ## 6. Backend/API work still required
 
-The current repository contains a static HTML UI prototype and documentation, not a production backend. The following services are still required before real functionality can be claimed:
-
+The current repository contains an early backend for accounts and direct messages. The following services are still required before real production functionality can be claimed:
 - Account authentication and session management.
 - QR pairing: create challenge, approve challenge from signed-in mobile session, exchange challenge for node credential, revoke node.
 - Node registration, heartbeat, limits, pause/stop, and contribution reporting.
@@ -58,4 +58,4 @@ The current repository contains a static HTML UI prototype and documentation, no
 
 ## 7. Prototype boundary
 
-The HTML prototype can demonstrate navigation, copy, and interaction states only. It cannot authenticate accounts, scan/approve a real QR pairing, run a Windows service, verify compute work, award real stars, or securely install application updates. Those require the backend and native Windows/mobile clients described above.
+The current native client is an early shell. It cannot yet authenticate against the production service or provide all planned PC-node controls. A UI prototype cannot authenticate accounts, scan/approve a real QR pairing, enforce systemd resource limits, verify compute work, award real stars, or securely install application updates. Those require the backend and native clients described above.
