@@ -38,6 +38,12 @@ def test_register_login_and_direct_messages():
     assert sent.status_code==201 and sent.json()["body"]=="Hello Bob"
     history=client.get(f"/conversations/{cid}/messages",headers=bh)
     assert history.status_code==200 and history.json()[0]["body"]=="Hello Bob"
+
+    long_body = "Повторяемое сообщение SPEKY " * 80
+    compressed = client.post(f"/conversations/{cid}/messages",json={"body":long_body},headers=ah)
+    assert compressed.status_code==201
+    history = client.get(f"/conversations/{cid}/messages?limit=100",headers=bh)
+    assert history.status_code==200 and history.json()[-1]["body"]==long_body
     assert client.get(f"/conversations/{cid}/messages",headers={"Authorization":"Bearer "+account("eve@example.com","Eve")["access_token"]}).status_code==404
 
 def test_duplicate_email_and_bad_login():
