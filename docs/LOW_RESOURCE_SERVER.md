@@ -14,9 +14,12 @@ Configured service limits:
 | Memory warning/throttle threshold | 192 MiB |
 | Hard memory ceiling | 256 MiB |
 | Uvicorn workers | 1 |
-| Concurrent connections | 16 |
+| Concurrent connections | 8 |
 | Database connections | 2 |
+| Password hashing | 1 operation at a time |
 | Database | SQLite with WAL |
+
+Password hashing keeps its normal security parameters. The laptop profile serializes hashing operations so two password requests do not cause simultaneous Argon2 memory peaks. This may make bursts of registrations/logins wait, which is preferable to exhausting the laptop's RAM.
 
 These are operating-system limits, not a promise that every request will remain fast. Under heavy load, Linux may throttle the process or stop it if it exceeds the hard memory ceiling. SQLite is suitable here for a small personal test deployment; it is not the recommended database for a busy public messenger.
 
@@ -30,7 +33,7 @@ sudo apt install -y python3 python3-venv
 sudo bash scripts/install-linux-laptop.sh
 ```
 
-The installer creates a restricted `speky` system user, a Python virtual environment, a private database directory, a random JWT secret, and a systemd unit. It does not start or enable the service automatically.
+The installer creates a restricted `speky` system user, a Python virtual environment with only runtime dependencies, a private database directory, a random JWT secret, and a systemd unit. It does not start or enable the service automatically.
 
 ```bash
 sudo systemctl start speky
