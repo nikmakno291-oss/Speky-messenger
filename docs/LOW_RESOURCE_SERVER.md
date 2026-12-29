@@ -1,44 +1,79 @@
-# SPEKY low-resource server profile
+# SPEKY low-resource server profile for Linux laptops
 
-This document separates the central messenger service from the optional PC contribution node.
+This profile targets an older Ubuntu/Linux laptop with about 2 GiB of RAM. It is for local development and small personal tests, not a public production deployment.
 
-## 1. The user's PC must not be required
+## Recommended mode: native Linux service + SQLite
 
-The central SPEKY API and database belong on hosted infrastructure (a VPS or managed hosting), not on an ordinary user's desktop. The Windows and Android apps connect as clients. Closing the client or shutting down a user's PC must not take the main messenger offline.
+For an older laptop, use the native systemd service rather than running Docker Desktop, PostgreSQL, and the API together. The native profile runs one API process and stores data in a local SQLite database. It does not start automatically at boot unless you explicitly enable it.
 
-The optional PC node is a separate, voluntary feature. It must not be required for registration, sign-in, message delivery, or message history.
+Configured service limits:
 
-## 2. Local development resource caps
+| Resource | Limit |
+|---|---:|
+| CPU | 20% of one CPU core |
+| Memory warning/throttle threshold | 192 MiB |
+| Hard memory ceiling | 256 MiB |
+| Uvicorn workers | 1 |
+| Concurrent connections | 16 |
+| Database connections | 2 |
+| Database | SQLite with WAL |
 
-The repository's Docker Compose profile is deliberately small:
+These are operating-system limits, not a promise that every request will remain fast. Under heavy load, Linux may throttle the process or stop it if it exceeds the hard memory ceiling. SQLite is suitable here for a small personal test deployment; it is not the recommended database for a busy public messenger.
 
-| Component | CPU quota | Memory limit | Other limits |
-|---|---:|---:|---|
-| API | 0.40 CPU | 384 MiB | One Uvicorn worker |
-| PostgreSQL | 0.40 CPU | 512 MiB | 30 DB connections; 64 MiB shared buffers |
+### Install on Ubuntu
 
-The two containers therefore have a combined configured ceiling of 0.80 CPU and 896 MiB of container memory. Docker Desktop, its Linux VM, Windows, and other running applications use additional resources outside these container limits.
+From a checkout of this repository:
 
-These are ceilings, not reservations or performance guarantees. Under load, the containers are throttled or may run out of memory rather than taking unlimited host resources. Increase limits only after measuring actual demand. For production, choose limits based on the host's available resources and expected concurrent users; do not blindly copy development limits.
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv
+sudo bash scripts/install-linux-laptop.sh
+```
 
-The API uses one worker and a small SQLAlchemy connection pool (normally four connections, with at most two overflow connections). PostgreSQL uses conservative memory settings for a small development instance.
+The installer creates a restricted `speky` system user, a Python virtual environment, a private database directory, a random JWT secret, and a systemd unit. It does not start or enable the service automatically.
 
-## 3. Optional PC node: required Eco-mode behavior
+```bash
+sudo systemctl start speky
+sudo systemctl status speky --no-pager
+```
 
-The PC node is not implemented yet. The following are acceptance criteria for its future Windows service; they must not be represented in the UI as already working until the service and tests exist.
+Open the API locally at `http://127.0.0.1:8000/health`. To inspect logs or stop it:
 
-- Disabled by default. No automatic start unless the owner explicitly enables it.
-- A visible Pause button and a separate Stop control. Pause must stop accepting new contribution work immediately.
-- Eco mode is the default when the owner enables the node: target no more than 10% CPU usage, a 256 MiB process-memory ceiling, and no GPU work.
-- No AI-model inference, video transcoding, bulk compression, disk scans, or other sustained heavy jobs in Eco mode.
-- Do not use tight polling loops. Wait on work notifications and use bounded backoff when disconnected.
-- Heavy contribution work pauses while the owner is actively using the PC, while the device is on battery, or when resource limits are reached. Normal messenger client traffic is separate and must keep working.
-- The owner can set lower limits. The service must never silently raise or bypass the configured limits.
-- Show measured CPU, memory, network use, current task, and pause state. Do not claim a contribution task is running when the node is idle.
-- No hidden storage of personal files and no background use of the PC outside the enabled contribution mode.
+```bash
+sudo journalctl -u speky -f
+sudo systemctl stop speky
+```
 
-## 4. Verification
+To make it start automatically on boot, you must explicitly run `sudo systemctl enable speky`. Do not enable this on a laptop unless you actually want the service running after every reboot.
 
-Before shipping the PC node, add Windows tests for: default-disabled startup, immediate pause/stop, CPU and memory enforcement, battery/active-use pause behavior, bounded reconnect backoff, and accurate resource reporting.
+The installer keeps the database at `/var/lib/speky/speky.db`. Back up that file, and the SQLite `-wal` / `-shm` files only after stopping the service.
 
-The current changes only constrain the local Docker development stack and reduce the backend's database connection-pool size. They do not implement the optional PC node or prove a production resource profile. Runtime measurements still need to be collected on the target Windows PC.
+## Network access
+
+The service listens on `127.0.0.1` by default, so it is reachable only from the laptop itself. This is intentional for safety. To use it from another device on your home Wi-Fi, change the systemd `ExecStart` host to the laptop's LAN interface (usually `0.0.0.0`), restrict access with the Linux firewall to your trusted LAN, then run `sudo systemctl daemon-reload && sudo systemctl restart speky`. Do not expose port 8000 directly to the public Internet. Public access requires HTTPS, a reverse proxy, firewall rules, secure deployment configuration, and reliable uptime.
+
+If the laptop sleeps, loses power, or disconnects from the network, the service becomes unavailable. A laptop-hosted instance is therefore not a replacement for an always-on central messenger backend.
+
+## Docker alternative
+
+The repository's PostgreSQL Compose profile has lower container limits for machines that already use Docker Engine:
+
+| Component | CPU quota | Memory ceiling |
+|---|---:|---:|
+| API | 20% | 192 MiB |
+| PostgreSQL | 20% | 256 MiB |
+
+This totals 40% of one CPU and 448 MiB of container memory, before Docker daemon and host overhead. On a 2 GiB laptop, the native SQLite/systemd profile is preferred.
+
+## Architecture and optional node
+
+The central SPEKY service should ultimately run on hosted infrastructure for dependable availability. A user's laptop may run a self-hosted test instance or an optional contribution node, but it must not be required for ordinary account sign-in or message delivery.
+
+The separate contribution node is not implemented yet. Future Eco mode requirements:
+- Disabled by default; no hidden background work.
+- Immediate Pause and Stop controls.
+- No more than 10% CPU target, no GPU use, and no sustained AI inference, video transcoding, bulk compression, or disk scans.
+- Pause contribution tasks when the owner is actively using the laptop, when on battery, or when resource limits are reached.
+- Show actual CPU, memory, network use, task state, and reward history.
+
+The existing API service and the future contribution worker must have separate processes and separate resource limits. A low-resource API setting does not itself implement the contribution node.
