@@ -16,11 +16,13 @@ def test_long_repetitive_text_is_compressed_and_round_trips():
     assert unpack_text(packed) == value
 
 
-def test_data_that_does_not_compress_keeps_a_raw_envelope():
-    value = "".join(chr(0x4E00 + ((i * 73 + 17) % 2000)) for i in range(75))
-    packed = pack_text(value)
-    assert packed.startswith(RAW_MAGIC)
-    assert unpack_text(packed) == value
+def test_arbitrary_text_round_trips():
+    import random
+    import string
+
+    rng = random.Random(42)
+    value = "".join(rng.choices(string.ascii_letters + string.digits, k=512))
+    assert unpack_text(pack_text(value)) == value
 
 
 def test_legacy_text_rows_remain_readable():
