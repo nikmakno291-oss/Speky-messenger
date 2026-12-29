@@ -1,0 +1,35 @@
+[Unit]
+Description=SPEKY lightweight API server
+After=network.target
+
+[Service]
+Type=simple
+User=speky
+Group=speky
+WorkingDirectory=/opt/speky/backend
+EnvironmentFile=/etc/speky/speky.env
+StateDirectory=speky
+StateDirectoryMode=0700
+ExecStart=/opt/speky/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --timeout-keep-alive 5 --limit-concurrency 16
+Restart=on-failure
+RestartSec=10
+
+# Keep the service from monopolizing an older laptop.
+CPUQuota=20%
+MemoryHigh=192M
+MemoryMax=256M
+TasksMax=32
+Nice=10
+IOSchedulingClass=idle
+LimitNOFILE=512
+
+# Basic service hardening.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/speky
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
