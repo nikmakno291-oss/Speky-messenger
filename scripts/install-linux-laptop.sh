@@ -45,10 +45,15 @@ if [[ ! -f /etc/speky/speky.env ]]; then
 DATABASE_URL=sqlite:////var/lib/speky/speky.db
 JWT_SECRET=$JWT_SECRET
 TOKEN_MINUTES=10080
+PASSWORD_HASH_CONCURRENCY=1
 EOF
-  chown root:speky /etc/speky/speky.env
-  chmod 0640 /etc/speky/speky.env
 fi
+
+if ! grep -q '^PASSWORD_HASH_CONCURRENCY=' /etc/speky/speky.env; then
+  printf '\nPASSWORD_HASH_CONCURRENCY=1\n' >> /etc/speky/speky.env
+fi
+chown root:speky /etc/speky/speky.env
+chmod 0640 /etc/speky/speky.env
 
 install -m 0644 "$BACKEND_SOURCE/systemd/speky.service" /etc/systemd/system/speky.service
 systemctl daemon-reload
